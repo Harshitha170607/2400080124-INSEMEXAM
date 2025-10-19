@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Attendance Tracker</title>
+</head>
+<body>
+  <h2>Attendance Tracker</h2>
+  <ul id="studentList"></ul>
+  <p>Total Present: <span id="total">0</span></p>
+
+  <script>
+    const students = ["Alice", "Bob", "Charlie", "David", "Eve"];
+    const studentList = document.getElementById("studentList");
+    const totalElem = document.getElementById("total");
+    let totalPresent = 0;
+
+    students.forEach(student => {
+      const li = document.createElement("li");
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.addEventListener("change", () => {
+        totalPresent += checkbox.checked ? 1 : -1;
+        totalElem.textContent = totalPresent;
+      });
+      li.appendChild(checkbox);
+      li.appendChild(document.createTextNode(" " + student));
+      studentList.appendChild(li);
+    });
+  </script>
+</body>
+</html>
